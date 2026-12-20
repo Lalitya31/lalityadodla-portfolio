@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 * {
@@ -13,16 +14,275 @@ body,
 }
 
 body {
-  overflow-x: hidden;
+  font-family: 'Trebuchet MS', sans-serif;
   background: #171526;
-  font-family: sans-serif;
+  color: #fff4dc;
 }
 
 button {
   font: inherit;
+  cursor: pointer;
 }
 
-img {
-  display: block;
-  max-width: 100%;
+/* START SCREEN */
+
+.start-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 30px;
+  background:
+    radial-gradient(circle at 50% 45%, #51436c, #25213e 65%, #171526);
+}
+
+.start-content {
+  max-width: 650px;
+  z-index: 1;
+}
+
+.start-eyebrow {
+  letter-spacing: 4px;
+  font-size: 11px;
+  color: #e9bd94;
+}
+
+.start-content h1 {
+  font-size: clamp(42px, 7vw, 82px);
+  line-height: 1.08;
+  margin: 25px 0;
+  color: #fff0d3;
+}
+
+.start-description {
+  color: #d5c4bd;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.play-button {
+  margin-top: 35px;
+  padding: 15px 35px;
+  background: #e9a7a1;
+  color: #281e35;
+  border: 3px solid #f8d4b7;
+  font-weight: bold;
+  letter-spacing: 3px;
+  transition: transform 0.2s ease;
+}
+
+.play-button:hover {
+  transform: scale(1.08);
+}
+
+.play-button span {
+  margin-left: 10px;
+}
+
+.start-hint {
+  font-size: 12px;
+  margin-top: 25px;
+  color: #c3aeb9;
+}
+
+.start-decoration {
+  position: absolute;
+  top: 15%;
+  right: 18%;
+  font-size: 60px;
+  color: #f2cb9d;
+}
+
+/* BUILDING */
+
+.building-world {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 60px 25px;
+  background: #27243c;
+}
+
+.building {
+  width: min(100%, 1050px);
+  background: #d9aa82;
+  border: 8px solid #573c46;
+  box-shadow: 12px 12px 0 #171526;
+}
+
+.building-roof {
+  min-height: 75px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #80546a;
+  color: #fff0d3;
+  border-bottom: 8px solid #573c46;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+
+.building-interior {
+  min-height: 520px;
+  background: #eac9a5;
+  padding: 30px;
+}
+
+.building-foundation {
+  height: 25px;
+  background: #573c46;
+}
+
+/* FLOOR AND ROOMS */
+
+.floor-section {
+  text-align: center;
+}
+
+.floor-section h2 {
+  color: #573c46;
+  letter-spacing: 3px;
+}
+
+.floor-section > p {
+  color: #80546a;
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.room-door {
+  position: relative;
+  min-height: 145px;
+  padding: 25px 12px;
+  border: 5px solid #80546a;
+  background: #b77f75;
+  color: #fff4dc;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.room-door:hover {
+  transform: translateY(-5px);
+  background: #966576;
+}
+
+.door-name {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.door-description {
+  font-size: 12px;
+  color: #f8ddc7;
+}
+
+.door-knob {
+  position: absolute;
+  right: 10px;
+  bottom: 12px;
+  font-size: 9px;
+  color: #f5d59a;
+}
+
+/* CHARACTER */
+
+.character {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  z-index: 5;
+  width: 75px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.character img {
+  width: 100%;
+  height: auto;
+}
+
+.character-flipped {
+  transform: scaleX(-1);
+}
+
+/* ROOM SCREEN */
+
+.room-screen {
+  min-height: 100vh;
+  background: #27243c;
+  padding: 35px;
+}
+
+.back-button {
+  padding: 12px 18px;
+  background: #e9a7a1;
+  color: #281e35;
+  border: none;
+}
+
+.room-content {
+  max-width: 800px;
+  margin: 100px auto;
+  text-align: center;
+}
+
+.room-content h1 {
+  font-size: clamp(35px, 6vw, 65px);
+}
+
+.room-label {
+  letter-spacing: 4px;
+  color: #e9bd94;
+}
+
+.room-placeholder {
+  margin-top: 60px;
+  padding: 60px 20px;
+  border: 2px dashed #a98caa;
+  color: #d5c4bd;
+}
+
+.room-placeholder span {
+  font-size: 35px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .rooms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .building-interior {
+    padding: 18px;
+  }
+
+  .room-door {
+    min-height: 120px;
+  }
+
+  .character {
+    width: 55px;
+  }
+}
+
+@media (max-width: 400px) {
+  .rooms-grid {
+    grid-template-columns: 1fr;
+  }
 }
