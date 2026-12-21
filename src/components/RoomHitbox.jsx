@@ -5,6 +5,7 @@ function RoomHitbox({
   room,
   onClick,
   isDimmed,
+  moving,
 }) {
   return (
     <button
@@ -17,6 +18,7 @@ function RoomHitbox({
         height: `${room.h}%`,
       }}
       onClick={() => onClick(room)}
+      disabled={moving || isDimmed}
       aria-label={`Enter ${room.name}`}
       title={`Explore ${room.name}`}
     >

@@ -3,33 +3,28 @@ import { useState } from 'react';
 
 import Building from '../components/Building';
 import Navigation from '../components/Navigation';
+import { useCharacterMovement } from '../hooks/useCharacterMovement';
 
 function World() {
   const [activeFloor, setActiveFloor] = useState('all');
   const [activeRoom, setActiveRoom] = useState(null);
 
-  const [characterPosition, setCharacterPosition] = useState({
+  const {
+    position: characterPosition,
+    facing,
+    moving,
+    moveTo,
+  } = useCharacterMovement({
     x: 84,
     y: 88,
   });
 
-  const [facing, setFacing] = useState('left');
-
   function openRoom(room) {
-    const targetX = room.x + room.w / 2;
-    const targetY = room.y + room.h * 0.82;
+    if (moving || activeRoom) return;
 
-    // Determine which direction the character should face.
-    setFacing(
-      targetX < characterPosition.x ? 'left' : 'right'
-    );
-
-    setCharacterPosition({
-      x: targetX,
-      y: targetY,
+    moveTo(room, (selectedRoom) => {
+      setActiveRoom(selectedRoom);
     });
-
-    setActiveRoom(room);
   }
 
   function closeRoom() {
@@ -66,6 +61,7 @@ function World() {
           characterPosition={characterPosition}
           facing={facing}
           activeFloor={activeFloor}
+          moving={moving}
         />
 
       </div>

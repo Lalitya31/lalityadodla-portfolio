@@ -9,6 +9,7 @@ function Building({
   characterPosition,
   facing,
   activeFloor,
+  moving,
 }) {
   return (
     <div className="building-stage">
