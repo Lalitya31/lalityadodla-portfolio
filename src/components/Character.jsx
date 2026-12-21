@@ -18,4 +18,3 @@ function Character({ position, facing }) {
 }
 
 export default Character;
-export default Character;
