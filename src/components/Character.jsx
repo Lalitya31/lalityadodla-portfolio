@@ -10,7 +10,7 @@ function Character({ position, facing }) {
     >
       <img
         src={`${import.meta.env.BASE_URL}assets/character-walking.gif`}
-        alt=""
+        alt="Walking character"
         draggable="false"
       />
     </div>

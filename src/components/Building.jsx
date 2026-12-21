@@ -7,6 +7,7 @@ import Character from './Character';
 function Building({
   onOpenRoom,
   characterPosition,
+  facing,
   activeFloor,
 }) {
   return (
@@ -15,7 +16,7 @@ function Building({
       <img
         className="building-artwork"
         src={`${import.meta.env.BASE_URL}assets/building-world.png`}
-        alt="A two-storey pixel-art building with thirteen rooms"
+        alt="Two-storey pixel-art building"
         draggable="false"
       />
 
@@ -33,7 +34,10 @@ function Building({
           />
         ))}
 
-        <Character position={characterPosition} />
+        <Character
+          position={characterPosition}
+          facing={facing}
+        />
 
       </div>
 

@@ -13,10 +13,20 @@ function World() {
     y: 88,
   });
 
+  const [facing, setFacing] = useState('left');
+
   function openRoom(room) {
+    const targetX = room.x + room.w / 2;
+    const targetY = room.y + room.h * 0.82;
+
+    // Determine which direction the character should face.
+    setFacing(
+      targetX < characterPosition.x ? 'left' : 'right'
+    );
+
     setCharacterPosition({
-      x: room.x + room.w / 2,
-      y: room.y + room.h * 0.82,
+      x: targetX,
+      y: targetY,
     });
 
     setActiveRoom(room);
@@ -54,6 +64,7 @@ function World() {
         <Building
           onOpenRoom={openRoom}
           characterPosition={characterPosition}
+          facing={facing}
           activeFloor={activeFloor}
         />
 
@@ -101,9 +112,7 @@ function World() {
               {activeRoom.subtitle}
             </p>
 
-            <div className="room-panel-divider">
-              ✦
-            </div>
+            <div className="room-panel-divider">✦</div>
 
             <p className="room-panel-description">
               {activeRoom.description}
