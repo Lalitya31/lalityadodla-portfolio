@@ -62,6 +62,7 @@ function World() {
           facing={facing}
           activeFloor={activeFloor}
           moving={moving}
+          activeRoom={activeRoom}
         />
 
       </div>

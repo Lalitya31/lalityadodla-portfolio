@@ -530,3 +530,20 @@
 .world-character.facing-right img {
   transform: scaleX(1);
 }
+/* Selected room */
+.room-hitbox.room-active {
+  border: 2px solid #e9b84f;
+  background: rgba(233, 184, 79, 0.12);
+  box-shadow:
+    inset 0 0 18px rgba(233, 184, 79, 0.25),
+    0 0 12px rgba(233, 184, 79, 0.35);
+  z-index: 5;
+}
+
+/* Smooth room highlight */
+.room-hitbox {
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}

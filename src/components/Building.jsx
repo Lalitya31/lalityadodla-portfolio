@@ -10,6 +10,7 @@ function Building({
   facing,
   activeFloor,
   moving,
+  activeRoom,
 }) {
   return (
     <div className="building-stage">
@@ -24,16 +25,15 @@ function Building({
       <div className="building-interactions">
 
         {rooms.map((room) => (
-          <RoomHitbox
-            key={room.id}
-            room={room}
-            onClick={onOpenRoom}
-            isDimmed={
-              activeFloor !== 'all' &&
-              activeFloor !== room.floor
-            }
-          />
-        ))}
+  <RoomHitbox
+    key={room.id}
+    room={room}
+    onClick={onOpenRoom}
+    isDimmed={activeFloor !== 'all' && activeFloor !== room.floor}
+    moving={moving}
+    isActive={activeRoom?.id === room.id}
+  />
+))}
 
         <Character
           position={characterPosition}
