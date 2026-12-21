@@ -1,14 +1,26 @@
 
-function Navigation({ onGroundFloor, onFirstFloor }) {
-  return (
-    <nav className="floor-navigation">
-      <button onClick={onGroundFloor}>
-        Ground Floor
-      </button>
+function Navigation({ activeFloor, onChange }) {
+  const options = [
+    { id: 'all', label: 'Entire World', icon: '✦' },
+    { id: 'upper', label: 'Personal World', icon: '☾' },
+    { id: 'ground', label: 'Professional World', icon: '⌘' },
+  ];
 
-      <button onClick={onFirstFloor}>
-        First Floor
-      </button>
+  return (
+    <nav className="world-navigation" aria-label="Explore floors">
+      {options.map((option) => (
+        <button
+          key={option.id}
+          type="button"
+          className={
+            activeFloor === option.id ? 'nav-active' : ''
+          }
+          onClick={() => onChange(option.id)}
+        >
+          <span>{option.icon}</span>
+          {option.label}
+        </button>
+      ))}
     </nav>
   );
 }

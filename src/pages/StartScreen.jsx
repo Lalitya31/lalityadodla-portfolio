@@ -2,8 +2,12 @@
 function StartScreen({ onPlay }) {
   return (
     <section className="start-screen">
-      <div className="start-content">
 
+      <div className="start-stars" aria-hidden="true">
+        ✦
+      </div>
+
+      <div className="start-content">
         <p className="start-eyebrow">
           A PERSONAL INTERACTIVE EXPERIENCE
         </p>
@@ -19,19 +23,19 @@ function StartScreen({ onPlay }) {
           and little things that make me, me.
         </p>
 
-        <button className="play-button" onClick={onPlay}>
+        <button
+          type="button"
+          className="play-button"
+          onClick={onPlay}
+        >
           PLAY <span>→</span>
         </button>
 
         <p className="start-hint">
           Come on in. There's a lot to explore.
         </p>
-
       </div>
 
-      <div className="start-decoration">
-        ✦
-      </div>
     </section>
   );
 }
