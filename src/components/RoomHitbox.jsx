@@ -6,11 +6,15 @@ function RoomHitbox({
   onClick,
   isDimmed,
   moving,
+  isActive,
 }) {
   return (
     <button
       type="button"
-      className={`room-hitbox ${isDimmed ? 'room-dimmed' : ''}`}
+      className={`room-hitbox
+        ${isDimmed ? 'room-dimmed' : ''}
+        ${isActive ? 'room-active' : ''}
+      `}
       style={{
         left: `${room.x}%`,
         top: `${room.y}%`,
