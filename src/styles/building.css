@@ -517,10 +517,10 @@
     transition-duration: 0.01ms !important;
   }
 }
+
 .world-character img {
-  width: 100%;
-  height: auto;
   image-rendering: pixelated;
+  transition: transform 150ms ease;
 }
 
 .world-character.facing-left img {
