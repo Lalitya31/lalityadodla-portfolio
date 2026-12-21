@@ -1,13 +1,12 @@
 
-function Character({ position }) {
+function Character({ position, facing }) {
   return (
     <div
-      className="world-character"
+      className={`world-character facing-${facing}`}
       style={{
         left: `${position.x}%`,
         top: `${position.y}%`,
       }}
-      aria-label="Your pixel character"
     >
       <img
         src={`${import.meta.env.BASE_URL}assets/character-walking.gif`}
@@ -18,4 +17,5 @@ function Character({ position }) {
   );
 }
 
+export default Character;
 export default Character;
