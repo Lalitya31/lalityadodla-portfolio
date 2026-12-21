@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { getMovementPath } from '../utils/movement';
 
 export function useCharacterMovement(initialPosition) {
@@ -7,29 +7,42 @@ export function useCharacterMovement(initialPosition) {
   const [facing, setFacing] = useState('left');
   const [moving, setMoving] = useState(false);
 
-  async function moveTo(room, onArrive) {
-    if (moving) return;
+  const movementLock = useRef(false);
 
+  async function moveTo(room, onArrive) {
+    if (movementLock.current) return;
+
+    movementLock.current = true;
     setMoving(true);
 
     const path = getMovementPath(position, room);
+    let currentPosition = position;
 
     for (const point of path) {
-      setFacing(
-        point.x < position.x ? 'left' : 'right'
+      const deltaX = point.x - currentPosition.x;
+      const deltaY = point.y - currentPosition.y;
+
+      if (deltaX !== 0) {
+        setFacing(deltaX < 0 ? 'left' : 'right');
+      }
+
+      const distance = Math.sqrt(
+        deltaX ** 2 + deltaY ** 2
       );
 
+      const duration = Math.max(350, distance * 35);
+
+      setPosition(point);
+
       await new Promise((resolve) => {
-        const distance = Math.abs(point.x - position.x);
-        const duration = Math.max(350, distance * 35);
-
-        setPosition(point);
-
         setTimeout(resolve, duration);
       });
+
+      currentPosition = point;
     }
 
     setMoving(false);
+    movementLock.current = false;
 
     if (onArrive) {
       onArrive(room);
