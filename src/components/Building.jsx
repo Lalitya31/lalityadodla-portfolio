@@ -1,27 +1,43 @@
 
+import { rooms } from '../data/rooms';
+
+import RoomHitbox from './RoomHitbox';
 import Character from './Character';
 
-function Building({ children }) {
+function Building({
+  onOpenRoom,
+  characterPosition,
+  activeFloor,
+}) {
   return (
-    <section className="building-world">
+    <div className="building-stage">
 
-      <div className="building">
+      <img
+        className="building-artwork"
+        src={`${import.meta.env.BASE_URL}assets/building-world.png`}
+        alt="A two-storey pixel-art building with thirteen rooms"
+        draggable="false"
+      />
 
-        <div className="building-roof">
-          <span>MY LITTLE WORLD</span>
-        </div>
+      <div className="building-interactions">
 
-        <div className="building-interior">
-          {children}
-        </div>
+        {rooms.map((room) => (
+          <RoomHitbox
+            key={room.id}
+            room={room}
+            onClick={onOpenRoom}
+            isDimmed={
+              activeFloor !== 'all' &&
+              activeFloor !== room.floor
+            }
+          />
+        ))}
 
-        <div className="building-foundation" />
+        <Character position={characterPosition} />
 
       </div>
 
-      <Character className="building-character" />
-
-    </section>
+    </div>
   );
 }
 
