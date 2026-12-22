@@ -1,4 +1,4 @@
-
+import ContactButton from '../components/ContactButton';
 import { useState } from 'react';
 
 import Building from '../components/Building';
@@ -102,7 +102,7 @@ function World() {
           </section>
         </div>
       )}
-
+    <ContactButton />
     </main>
   );
 }

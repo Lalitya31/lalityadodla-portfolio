@@ -23,7 +23,6 @@ function Building({
       />
 
       <div className="building-interactions">
-
         {rooms.map((room) => (
   <RoomHitbox
     key={room.id}
@@ -42,7 +41,7 @@ function Building({
 />
 
       </div>
-
+    <ContactButton />
     </div>
   );
 }
