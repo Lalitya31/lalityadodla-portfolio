@@ -1,42 +1,26 @@
 
 function StartScreen({ onPlay }) {
   return (
-    <section className="start-screen">
+    <main className="start-screen">
+      <img
+        className="start-screen-art"
+        src={`${import.meta.env.BASE_URL}assets/title-screen.png`}
+        alt="A cozy retro pixel-art computer desk"
+        draggable="false"
+      />
 
-      <div className="start-stars" aria-hidden="true">
-        ✦
+      <button
+        className="start-play-button"
+        onClick={onPlay}
+        aria-label="Play and enter my portfolio"
+      >
+        <span className="play-button-label">PLAY</span>
+      </button>
+
+      <div className="start-screen-hint">
+        BEST EXPERIENCED WITH CURIOSITY ✦
       </div>
-
-      <div className="start-content">
-        <p className="start-eyebrow">
-          A PERSONAL INTERACTIVE EXPERIENCE
-        </p>
-
-        <h1>
-          A Little World
-          <br />
-          of My Own
-        </h1>
-
-        <p className="start-description">
-          A collection of places, projects, thoughts
-          and little things that make me, me.
-        </p>
-
-        <button
-          type="button"
-          className="play-button"
-          onClick={onPlay}
-        >
-          PLAY <span>→</span>
-        </button>
-
-        <p className="start-hint">
-          Come on in. There's a lot to explore.
-        </p>
-      </div>
-
-    </section>
+    </main>
   );
 }
 
