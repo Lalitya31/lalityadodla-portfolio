@@ -36,9 +36,10 @@ function Building({
 ))}
 
         <Character
-          position={characterPosition}
-          facing={facing}
-        />
+  position={characterPosition}
+  facing={facing}
+  moving={moving}
+/>
 
       </div>
 

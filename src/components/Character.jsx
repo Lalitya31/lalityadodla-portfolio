@@ -1,3 +1,4 @@
+
 function Character({ position, facing, moving }) {
   const characterImage = moving
     ? 'character-walking.gif'
@@ -13,7 +14,7 @@ function Character({ position, facing, moving }) {
     >
       <img
         src={`${import.meta.env.BASE_URL}assets/${characterImage}`}
-        alt="Portfolio character"
+        alt="Walking character"
         draggable="false"
       />
     </div>
