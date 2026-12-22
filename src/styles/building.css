@@ -535,3 +535,33 @@
     box-shadow 0.25s ease,
     border-color 0.25s ease;
 }
+
+/* =================================
+   FULLSCREEN GAME WORLD
+================================= */
+
+.world-page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #20213f;
+}
+
+.world-scroll-area {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: #20213f;
+  scrollbar-width: none;
+}
+
+.world-scroll-area::-webkit-scrollbar {
+  display: none;
+}
