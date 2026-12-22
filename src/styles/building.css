@@ -142,30 +142,37 @@
 .building-stage {
   position: relative;
 
-  width: max(1696px, 100vw);
-  aspect-ratio: 1696 / 608;
+  /* Make the building occupy most of the screen height */
+  height: 78vh;
+  height: 78svh;
+
+  /* Preserve the wide building proportions */
+  width: max(100vw, 218svh);
+  aspect-ratio: 2.8 / 1;
 
   margin: 0 auto;
+  flex-shrink: 0;
 
   container-type: inline-size;
   isolation: isolate;
 }
 
 .building-artwork {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-
   object-fit: fill;
   display: block;
-
-  pointer-events: none;
   user-select: none;
+  pointer-events: none;
 }
 
 .building-interactions {
   position: absolute;
   inset: 0;
 }
+
 
 /* ROOM HITBOXES */
 
@@ -543,10 +550,24 @@
 .world-page {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   overflow: hidden;
-  background: #20213f;
+  background:
+    radial-gradient(
+      ellipse at 50% 25%,
+      rgba(152, 106, 145, 0.35),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 15% 85%,
+      rgba(215, 107, 67, 0.13),
+      transparent 45%
+    ),
+    linear-gradient(
+      180deg,
+      #28213f 0%,
+      #20213f 55%,
+      #17182e 100%
+    );
 }
 
 .world-scroll-area {
@@ -554,14 +575,58 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  background: #20213f;
-  scrollbar-width: none;
+
+  scrollbar-width: thin;
+  scrollbar-color: #986a91 #20213f;
 }
 
 .world-scroll-area::-webkit-scrollbar {
+  height: 8px;
+}
+
+.world-scroll-area::-webkit-scrollbar-track {
+  background: #20213f;
+}
+
+.world-scroll-area::-webkit-scrollbar-thumb {
+  background: #986a91;
+  border-radius: 10px;
+}
+
+
+.world-scroll-area::-webkit-scrollbar {
   display: none;
+}
+
+.world-page::before {
+  content: "✦       ·          ✧             ·        ✦";
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  right: 8%;
+  color: rgba(233, 184, 79, 0.5);
+  font-size: 18px;
+  letter-spacing: 35px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.world-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 65%,
+    rgba(12, 12, 28, 0.2) 100%
+  );
+  z-index: 2;
 }
