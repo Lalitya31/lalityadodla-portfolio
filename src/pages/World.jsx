@@ -1,7 +1,7 @@
-import ContactButton from '../components/ContactButton';
 import { useState } from 'react';
-
 import Building from '../components/Building';
+import ContactButton from '../components/ContactButton';
+
 import { useCharacterMovement } from '../hooks/useCharacterMovement';
 
 function World() {
