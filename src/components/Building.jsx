@@ -1,8 +1,8 @@
-
 import { rooms } from '../data/rooms';
 
 import RoomHitbox from './RoomHitbox';
 import Character from './Character';
+import ContactButton from './ContactButton';
 
 function Building({
   onOpenRoom,

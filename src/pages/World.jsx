@@ -102,7 +102,7 @@ function World() {
           </section>
         </div>
       )}
-    <ContactButton />
+    
     </main>
   );
 }
