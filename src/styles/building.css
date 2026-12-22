@@ -277,9 +277,9 @@
   position: absolute;
   z-index: 5;
 
-  width: 3.5cqw;
-  max-width: 78px;
-  min-width: 48px;
+  width: 5.25cqw;
+max-width: 117px;
+min-width: 72px;
 
   transform: translate(-50%, -82%);
 
