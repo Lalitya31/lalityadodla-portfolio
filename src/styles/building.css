@@ -275,29 +275,28 @@
 
 .world-character {
   position: absolute;
-  z-index: 5;
-
   width: 5.25cqw;
-max-width: 117px;
-min-width: 72px;
-
+  max-width: 117px;
+  min-width: 72px;
   transform: translate(-50%, -82%);
-
+  z-index: 10;
   pointer-events: none;
-
-  transition:
-    left 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    top 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .world-character img {
+  display: block;
   width: 100%;
   height: auto;
-
   image-rendering: pixelated;
-  image-rendering: crisp-edges;
 }
 
+.world-character.facing-left img {
+  transform: scaleX(-1);
+}
+
+.world-character.facing-right img {
+  transform: scaleX(1);
+}
 /* FOOTER */
 
 .world-footer {
@@ -518,18 +517,7 @@ min-width: 72px;
   }
 }
 
-.world-character img {
-  image-rendering: pixelated;
-  transition: transform 150ms ease;
-}
 
-.world-character.facing-left img {
-  transform: scaleX(-1);
-}
-
-.world-character.facing-right img {
-  transform: scaleX(1);
-}
 /* Selected room */
 .room-hitbox.room-active {
   border: 2px solid #e9b84f;
