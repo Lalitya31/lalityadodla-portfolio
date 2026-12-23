@@ -464,3 +464,392 @@
     font-size: 8px;
   }
 }
+
+/* =====================================
+   WORKSHOP ENVIRONMENT
+===================================== */
+
+.workshop-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  background: #20213f;
+}
+
+.workshop-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Return to building */
+
+.workshop-back-button {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 10;
+
+  width: 55px;
+  height: 55px;
+
+  color: #20213f;
+  background: #e9b84f;
+  border: 3px solid #f8d77b;
+  border-radius: 14px;
+
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* =====================================
+   DYNAMIC PROJECT STACK
+===================================== */
+
+.project-stack {
+  position: absolute;
+
+  /* Approximate position over the illustrated book stack */
+  right: 8%;
+  bottom: 10%;
+
+  z-index: 5;
+
+  width: clamp(190px, 19vw, 280px);
+  max-height: 42%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 10px;
+
+  background: rgba(32, 33, 63, 0.88);
+  border: 2px solid rgba(233, 184, 79, 0.65);
+  border-radius: 9px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(5px);
+}
+
+.project-stack-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #e9b84f;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.3px;
+}
+
+.project-stack-books {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+
+  overflow-y: auto;
+  max-height: 240px;
+
+  padding: 5px 3px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #986a91 transparent;
+}
+
+/* Individual book */
+
+.project-book {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  width: 100%;
+  min-height: 35px;
+
+  padding: 5px 12px;
+
+  color: #29213f;
+  background: var(--book-color);
+
+  border: 2px solid rgba(32, 33, 63, 0.55);
+  border-left: 7px solid rgba(32, 33, 63, 0.65);
+  border-radius: 3px 7px 7px 3px;
+
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.35),
+    inset 0 2px rgba(255, 255, 255, 0.25);
+
+  cursor: pointer;
+  text-align: left;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.project-book:nth-child(even) {
+  width: 94%;
+}
+
+.project-book:nth-child(3n) {
+  width: 97%;
+}
+
+.project-book:hover {
+  transform: translateX(-9px) rotate(-1deg);
+  filter: brightness(1.15);
+}
+
+.book-spine-title {
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.book-spine-decoration {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.project-stack-hint {
+  margin: 0;
+  color: #c9b6d0;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* =====================================
+   PROJECT TERMINAL
+===================================== */
+
+.project-terminal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: grid;
+  place-items: center;
+
+  padding: 20px;
+
+  background: rgba(12, 12, 28, 0.78);
+  backdrop-filter: blur(5px);
+
+  animation: terminalBackdrop 0.2s ease;
+}
+
+.project-terminal {
+  width: min(650px, 95vw);
+  max-height: 85vh;
+  overflow: auto;
+
+  color: #f4c6db;
+  background: #17182e;
+
+  border: 2px solid #986a91;
+  border-radius: 10px;
+
+  box-shadow:
+    0 0 0 5px rgba(233, 184, 79, 0.1),
+    0 25px 80px rgba(0, 0, 0, 0.65);
+
+  animation: terminalAppear 0.3s ease-out;
+}
+
+.terminal-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 12px 16px;
+
+  background: #39263b;
+  border-bottom: 2px solid #986a91;
+}
+
+.terminal-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-controls span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d9879d;
+}
+
+.terminal-controls span:nth-child(2) {
+  background: #e9b84f;
+}
+
+.terminal-controls span:nth-child(3) {
+  background: #8d9d78;
+}
+
+.terminal-window-name {
+  flex: 1;
+  color: #d9b6ce;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.terminal-close {
+  color: #f4c6db;
+  background: transparent;
+  border: 0;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.terminal-body {
+  padding: clamp(20px, 4vw, 35px);
+  font-family: monospace;
+}
+
+.terminal-status,
+.terminal-section-title {
+  color: #8dca9b;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.terminal-category {
+  margin-top: 25px;
+  color: #e9b84f;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.terminal-body h2 {
+  margin: 10px 0 16px;
+  color: #f4c6db;
+  font-family: inherit;
+  font-size: clamp(25px, 5vw, 38px);
+}
+
+.terminal-description {
+  color: #d6c7df;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.terminal-divider {
+  height: 1px;
+  margin: 23px 0;
+  background: rgba(152, 106, 145, 0.45);
+}
+
+.terminal-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.terminal-tech-stack span {
+  padding: 7px 10px;
+  color: #e9b84f;
+  background: rgba(233, 184, 79, 0.09);
+  border: 1px solid rgba(233, 184, 79, 0.35);
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.terminal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.terminal-links a {
+  padding: 12px 15px;
+  color: #20213f;
+  background: #e9b84f;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.terminal-links a:hover {
+  background: #f4c6db;
+}
+
+.terminal-unavailable {
+  color: #c9b6d0;
+  font-size: 11px;
+}
+
+.terminal-footer {
+  margin-top: 30px;
+  color: #986a91;
+  font-size: 10px;
+}
+
+.terminal-footer span {
+  color: #e9b84f;
+  animation: terminalCursor 1s steps(2, start) infinite;
+}
+
+@keyframes terminalAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes terminalBackdrop {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes terminalCursor {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 650px) {
+  .project-stack {
+    right: 4%;
+    bottom: 5%;
+    width: 190px;
+  }
+
+  .project-stack-books {
+    max-height: 180px;
+  }
+
+  .project-book {
+    min-height: 32px;
+  }
+}
+
