@@ -1,11 +1,17 @@
-import { useState } from 'react';
+
+import { useRef, useState } from 'react';
+
 import Building from '../components/Building';
-import ContactButton from '../components/ContactButton';
+import RoomScene from '../components/RoomScene';
+import DoorTransition from '../components/DoorTransition';
 
 import { useCharacterMovement } from '../hooks/useCharacterMovement';
 
 function World() {
-  const [activeRoom, setActiveRoom] = useState(null);
+  const [currentRoom, setCurrentRoom] = useState(null);
+  const [transitionPhase, setTransitionPhase] = useState(null);
+
+  const transitionTimer = useRef(null);
 
   const {
     position: characterPosition,
@@ -17,92 +23,59 @@ function World() {
     y: 88,
   });
 
+  function transitionTo(nextRoom) {
+    if (transitionPhase) return;
+
+    setTransitionPhase('closing');
+
+    transitionTimer.current = setTimeout(() => {
+      setCurrentRoom(nextRoom);
+      setTransitionPhase('opening');
+
+      transitionTimer.current = setTimeout(() => {
+        setTransitionPhase(null);
+      }, 650);
+
+    }, 650);
+  }
+
   function openRoom(room) {
-    if (moving || activeRoom) return;
+    if (moving || currentRoom || transitionPhase) return;
 
     moveTo(room, (selectedRoom) => {
-      setActiveRoom(selectedRoom);
+      transitionTo(selectedRoom);
     });
   }
 
-  function closeRoom() {
-    setActiveRoom(null);
+  function exitRoom() {
+    if (transitionPhase) return;
+
+    transitionTo(null);
   }
 
   return (
     <main className="world-page">
 
-      <div className="world-scroll-area">
-        <Building
-          onOpenRoom={openRoom}
-          characterPosition={characterPosition}
-          facing={facing}
-          moving={moving}
-          activeFloor="all"
-          activeRoom={activeRoom}
-        />
-      </div>
-
-      {activeRoom && (
-        <div
-          className="room-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              closeRoom();
-            }
-          }}
-        >
-          <section
-            className="room-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="room-title"
-          >
-            <button
-              type="button"
-              className="room-close"
-              onClick={closeRoom}
-              aria-label="Close room"
-            >
-              ×
-            </button>
-
-            <p className="room-panel-eyebrow">
-              YOU HAVE ENTERED
-            </p>
-
-            <h1 id="room-title">{activeRoom.name}</h1>
-
-            <p className="room-panel-subtitle">
-              {activeRoom.subtitle}
-            </p>
-
-            <div className="room-panel-divider">✦</div>
-
-            <p className="room-panel-description">
-              {activeRoom.description}
-            </p>
-
-            <div className="room-panel-details">
-              {activeRoom.details.map((detail) => (
-                <div key={detail} className="room-detail">
-                  <span>✦</span>
-                  {detail}
-                </div>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="room-back-button"
-              onClick={closeRoom}
-            >
-              ← Return to the building
-            </button>
-          </section>
+      {!currentRoom ? (
+        <div className="world-scroll-area">
+          <Building
+            onOpenRoom={openRoom}
+            characterPosition={characterPosition}
+            facing={facing}
+            moving={moving}
+            activeFloor="all"
+            activeRoom={null}
+          />
         </div>
+      ) : (
+        <RoomScene
+          room={currentRoom}
+          onExit={exitRoom}
+        />
       )}
-    
+
+      <DoorTransition phase={transitionPhase} />
+
     </main>
   );
 }
