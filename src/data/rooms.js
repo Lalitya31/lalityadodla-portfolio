@@ -77,7 +77,7 @@ export const rooms = [
   },
   {
     id: 'research',
-    name: 'The Research Library',
+    name: 'Research Library',
     subtitle: 'Research & ideas',
     floor: 'ground',
     x: 21.2, y: 53.5, w: 14.2, h: 43,

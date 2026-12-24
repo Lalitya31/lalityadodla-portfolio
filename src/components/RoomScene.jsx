@@ -1,6 +1,6 @@
 
 import WorkshopScene from './scenes/WorkshopScene';
-
+import ResearchLibraryScene from './scenes/ResearchLibraryScene';
 function RoomScene({ room, onExit }) {
   if (room.id === 'workshop') {
     return <WorkshopScene onExit={onExit} />;
